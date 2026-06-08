@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="./css/Product.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <title>Tin Tức Chi Tiết</title>
+</head>
+
+<body>
+
+  <!-- login -->
+  <form action="" id="login" class="p-4">
+    <div class="x">
+      x
+    </div>
+    <div class="row text-center">
+      <h2>Đăng Nhập</h2>
+    </div>
+    <div class="fm my-3">
+      <input type="text" style="width: 100%;" placeholder="user" id="user">
+    </div>
+
+    <div class="fm my-3">
+      <input type="password" style="width: 100%;" placeholder="password" id="password">
+    </div>
+
+    <div class="w-100 text-center mt-3">
+      <div class="div"> <button type="submit" style="width: 150px;" class="btn btn-dark" id="submit">Đăng
+          Nhập</button></div>
+    </div>
+  </form>
+  <!-- giỏ hàng -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title">
+        <i class="fa-solid fa-cart-shopping me-2 text-primary"></i> Giỏ hàng
+      </h5>
+      <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column">
+
+      <!-- Danh sách sản phẩm -->
+      <div id="cart-items"></div>
+
+      <!-- Giỏ trống -->
+      <div id="empty-cart" class="text-center mt-5 d-none">
+        <i class="fa-solid fa-cart-shopping fa-2x text-muted"></i>
+        <p class="text-muted mt-2">Giỏ hàng đang trống</p>
+      </div>
+
+      <!-- Tổng -->
+      <div class="mt-auto border-top pt-3">
+        <div class="d-flex justify-content-between mb-2">
+          <span>Tạm tính:</span>
+          <strong id="total">0đ</strong>
+        </div>
+
+        <p class="text-muted small">
+          Vận chuyển, thuế và giảm giá được tính khi thanh toán.
+        </p>
+
+        <button class="btn btn-outline-primary w-100 mb-2">
+          <a href="shoppingcart.html">XEM GIỎ HÀNG</a>
+        </button>
+
+        <button class="btn btn-primary w-100">
+          THANH TOÁN
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <header>
+    <div class="row frame-header align-items-center">
+
+      <div class="col-md-6 cch text-center">
+        HOTLINE: 0903456781
+      </div>
+
+      <div class="col-md-6 d-flex justify-content-center align-items-center gap-3">
+
+        <div class="cch" id="btn-login" style="cursor:pointer;">
+          Đăng nhập
+        </div>
+
+        <div>
+          <i class="fa-solid fa-cart-shopping" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar"
+            style="cursor:pointer; font-size:20px;">
+          </i>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Navbar -->
+  <div class="container">
+    <div class="row">
+      <nav class="navbar navbar-expand-sm navbar-dark bg-dark ">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="javascript:void(0)"><img src="./img/logo.png" alt="" style="width: 50px">
+            TECHZONE</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mynavbar">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Trang chủ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="introduce.html">Giới thiệu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="products.html">Sản phẩm</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="news.html">Tin Tức</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Liên hệ</a>
+              </li>
+            </ul>
+            <form class="d-flex">
+              <input class="form-control me-2" type="text" placeholder="Search">
+              <button class="btn btn-primary" type="button">Search</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Nội dung chính + Sidebar -->
+    <div class="container my-4">
+      <div class="row">
+        <!-- Nội dung chi tiết bài viết -->
+        <div class="col-lg-8">
+          <div class="card mb-4 shadow-sm">
+            <img src="img/tt1.png" class="card-img-top" alt="Cách bảo quản điện thoại lâu bền">
+            <div class="card-body">
+              <h2 class="card-title">Cách bảo quản điện thoại lâu bền</h2>
+              <small class="text-muted">📅 11/05/2026 | TechZone News</small>
+
+              <p class="mt-3">
+                Việc sử dụng và bảo quản điện thoại đúng cách sẽ giúp kéo dài tuổi thọ pin và bảo vệ thiết bị khỏi hư
+                hỏng.
+                Hãy lưu ý giữ điện thoại tránh rơi vỡ, sử dụng ốp lưng bảo vệ, và hạn chế sạc quá mức.
+              </p>
+
+              <h5>Mẹo bảo vệ pin và phần cứng</h5>
+              <ul>
+                <li>Tránh sạc qua đêm để bảo vệ tuổi thọ pin.</li>
+                <li>Sử dụng ốp lưng và kính cường lực để chống va đập.</li>
+                <li>Không để điện thoại tiếp xúc trực tiếp với nhiệt độ cao hoặc nước.</li>
+                <li>Cập nhật phần mềm thường xuyên để tối ưu hiệu năng và bảo mật.</li>
+              </ul>
+
+              <h5>Lời khuyên cho trải nghiệm lâu dài</h5>
+              <p>
+                Thường xuyên vệ sinh điện thoại, kiểm tra các ứng dụng chạy nền, và tắt các tính năng không cần thiết sẽ
+                giúp
+                điện thoại hoạt động mượt mà lâu dài.
+              </p>
+
+            </div>
+          </div>
+
+          <!-- Phần bình luận -->
+          <div class="review-section mt-5 p-4 bg-light rounded">
+            <h3>Đánh giá</h3>
+            <form id="review" novalidate>
+              <p><strong>Trả lời</strong></p>
+              <p>Email của bạn sẽ không được hiển thị công khai. Các trường bắt buộc được đánh dấu <span
+                  class="text-danger">*</span></p>
+
+              <div class="mb-3">
+                <input type="text" class="form-control" id="name" placeholder="Name *" required>
+                <div class="invalid-feedback">Vui lòng nhập tên của bạn.</div>
+              </div>
+
+              <div class="mb-3">
+                <input type="email" class="form-control" id="email" placeholder="Email *" required>
+                <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+              </div>
+
+              <div class="mb-3">
+                <textarea class="form-control" id="comment" rows="4" placeholder="Viết bình luận của bạn"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-outline-primary">Phản hồi</button>
+            </form>
+          </div>
+        </div>
+
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="card mb-4 p-3">
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Tìm kiếm">
+              <button class="btn btn-primary">Tìm kiếm</button>
+            </div>
+          </div>
+
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title">Bài viết mới</h5>
+              <ul class="list-unstyled">
+                <li class="mb-2"><a href="#" style="color: black;">› Samsung ra mắt Galaxy S22 Ultra mới</a></li>
+                <li class="mb-2"><a href="#" style="color: black;">› Apple giới thiệu iOS 17 với nhiều tính năng mới</a>
+                </li>
+                <li class="mb-2"><a href="#" style="color: black;">› Realme 13 Pro có camera 200MP</a></li>
+                <li class="mb-2"><a href="#" style="color: black;">› OPPO Reno 9 series chính thức lên kệ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Phản hồi gần đây</h5>
+              <p class="text-muted small">Nguyễn Văn A: "Mình đã mua Samsung S21 tại TechZone, chất lượng tuyệt vời!"
+              </p>
+              <p class="text-muted small">Trần Thị B: "Nhân viên tư vấn rất nhiệt tình, sẽ ghé lại lần sau."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer p-3">
+    <div class="row">
+      <div class="col-md-4">
+        <h3>TechZone</h3>
+        <p>Hệ thống cửa hàng điện thoại chính hãng, giá tốt nhất thị trường. Cam kết chất lượng và dịch vụ hàng đầu.</p>
+      </div>
+      <div class="col-md-4">
+        <h4>Liên kết nhanh</h4>
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="products.html">Sản phẩm</a></li>
+          <li><a href="introduce.html">Giới thiệu</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h4>Liên hệ</h4>
+        <p><i class="fa-solid fa-location-dot"></i> TP.HCM</p>
+        <p><i class="fa-solid fa-phone"></i> 1900 9999</p>
+        <p><i class="fa-solid fa-envelope"></i> techzone@gmail.com</p>
+
+        <div class="map mt-3">
+          <iframe src="https://www.google.com/maps?q=Trường+Cao+đẳng+Kinh+tế+-+Kỹ+thuật+TP.HCM&output=embed"
+            width="100%" height="100" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        © 2026 TechZone. All rights reserved.
+      </div>
+  </footer>
+
+  <script>
+    $(document).ready(function () {
+      $("#btn-login").click(function () {
+        $("#login").toggle();
+      })
+    })
+    $(document).ready(function () {
+      $(".x").click(function () {
+        $("#login").hide();
+      })
+    })
+  </script>
+
+  <script>
+    $(document).ready(function () {
+      $("#login").submit(function () {
+        event.preventDefault();
+
+        let user = $("#user").val();
+        let password = $("#password").val();
+
+        console.log(user);
+        console.log(password);
+
+        if (user == "" || password == "") {
+          alert("ban chua nhap user và password")
+        } else {
+          if (user == "admin" && password == "1234") {
+            alert("ban da dang nhap thanh cong")
+          } else {
+            alert("Sai tài khoản hoặc mật khẩu");
+          }
+        }
+      })
+
+    });
+
+  </script>
+
+
+
+  <script src="js/product.js"></script>
+  <script src="js/spbc.js"></script>
+  <script src="js/carouselProducts.js"></script>
+  <script src="js/addCart.js"></script>
+
+
+
+</body>
+
+</html>

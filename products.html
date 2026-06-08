@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="./css/Product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- login -->
+    <form action="" id="login" class="p-4">
+        <div class="x">
+            x
+        </div>
+        <div class="row text-center">
+            <h2>Đăng Nhập</h2>
+        </div>
+        <div class="fm my-3">
+            <input type="text" style="width: 100%;" placeholder="user" id="user">
+        </div>
+
+        <div class="fm my-3">
+            <input type="password" style="width: 100%;" placeholder="password" id="password">
+        </div>
+
+        <div class="w-100 text-center mt-3">
+            <div class="div"> <button type="submit" style="width: 150px;" class="btn btn-dark" id="submit">Đăng
+                    Nhập</button></div>
+        </div>
+    </form>
+    <!-- giỏ hàng -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title">
+                <i class="fa-solid fa-cart-shopping me-2 text-primary"></i> Giỏ hàng
+            </h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+
+            <!-- Danh sách sản phẩm -->
+            <div id="cart-items"></div>
+
+            <!-- Giỏ trống -->
+            <div id="empty-cart" class="text-center mt-5 d-none">
+                <i class="fa-solid fa-cart-shopping fa-2x text-muted"></i>
+                <p class="text-muted mt-2">Giỏ hàng đang trống</p>
+            </div>
+
+            <!-- Tổng -->
+            <div class="mt-auto border-top pt-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Tạm tính:</span>
+                    <strong id="total">0đ</strong>
+                </div>
+
+                <p class="text-muted small">
+                    Vận chuyển, thuế và giảm giá được tính khi thanh toán.
+                </p>
+
+                <button class="btn btn-outline-primary w-100 mb-2">
+                    <a href="shoppingcart.html">XEM GIỎ HÀNG</a>
+                </button>
+
+                <button class="btn btn-primary w-100">
+                    THANH TOÁN
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <header>
+        <div class="row frame-header align-items-center">
+    
+            <div class="col-md-6 cch text-center">
+                HOTLINE: 0903456781
+            </div>
+    
+            <div class="col-md-6 d-flex justify-content-center align-items-center gap-3">
+    
+                <div class="cch" id="btn-login" style="cursor:pointer;">
+                    Đăng nhập
+                </div>
+    
+                <div>
+                    <i class="fa-solid fa-cart-shopping"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#cartSidebar"
+                        style="cursor:pointer; font-size:20px;">
+                    </i>
+                </div>
+    
+            </div>
+    
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+            <nav class="navbar navbar-expand-sm navbar-dark ">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="javascript:void(0)"><img src="./img/logo.png" alt=""
+                            style="width: 50px"> TECHZONE</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mynavbar">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Trang chủ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="introduce.html">Giới thiệu</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="products.html">Sản phẩm</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="news.html">Tin Tức</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html">Liên hệ</a>
+                            </li>
+                        </ul>
+                        <form class="d-flex">
+                            <input class="form-control me-2" type="text" placeholder="Search">
+                            <button class="btn btn-primary" type="button">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="row my-4">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-6">
+                        </div>
+                        <div class="col-6 text-end">
+                            <select class="form-select form-select-sm w-auto d-inline-block">
+                                <option value="default" selected>Thứ tự mặc định</option>
+                                <option value="price_asc">Giá: Thấp đến cao</option>
+                                <option value="price_desc">Giá: Cao đến thấp</option>
+                                <option value="name_asc">Tên: A - Z</option>
+                                <option value="name_desc">Tên: Z - A</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3" id="spbc">
+
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="filter-section mb-4">
+                        <h5>Tìm Kiếm</h5>
+                        <input type="search" class="form-control" placeholder="Tìm điện thoại..." />
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h5>Lọc Theo Giá</h5>
+                        <input type="range" class="form-range" min="1000000" max="50000000" step="500000" />
+                        <div class="d-flex justify-content-between">
+                            <small>1,000,000₫</small>
+                            <small>50,000,000₫</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary mt-2 w-100">Lọc</button>
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h5>Thương Hiệu</h5>
+                        <ul>
+                            <li>Oppo (10)</li>
+                            <li>Apple (iPhone) (15)</li>
+                            <li>Samsung (12)</li>
+                            <li>Realme (4)</li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h5>Màu Sắc</h5>
+                        <ul>
+                            <li>Đen (14)</li>
+                            <li>Trắng (10)</li>
+                            <li>Vàng (8)</li>
+                            <li>Xanh (5)</li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h5>Từ Khóa Phổ Biến</h5>
+                        <div>
+                            <span class="tag">Flagship</span>
+                            <span class="tag">Pin trâu</span>
+                            <span class="tag">Chụp ảnh đẹp</span>
+                            <span class="tag">Giá rẻ</span>
+                            <span class="tag">Màn hình lớn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-center mt-4">
+                    <li class="page-item disabled">
+                        <a class="page-link text-white bg-primary border-primary" href="#" tabindex="-1"
+                            aria-disabled="true">Trước</a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link text-white bg-primary border-primary" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link text-primary" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link text-primary" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link text-primary" href="#">Tiếp</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <footer class="footer p-3">
+        <div class="row">
+
+
+            <div class="col-md-4">
+                <h3>TechZone</h3>
+                <p>
+                    Hệ thống cửa hàng điện thoại chính hãng,
+                    giá tốt nhất thị trường. Cam kết chất lượng
+                    và dịch vụ hàng đầu.
+                </p>
+            </div>
+
+
+            <div class="col-md-4">
+                <h4>Liên kết nhanh</h4>
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="products.html">Sản phẩm</a></li>
+                    <li><a href="introduce.html">Giới thiệu</a></li>
+                    <li><a href="news.html">Tin tức</a></li>
+                    <li><a href="contact.html">Liên hệ</a></li>
+                </ul>
+            </div>
+
+
+            <div class="col-md-4">
+                <h4>Liên hệ</h4>
+                <p><i class="fa-solid fa-location-dot"></i> TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 1900 9999</p>
+                <p><i class="fa-solid fa-envelope"></i> techzone@gmail.com</p>
+
+                <div class="map mt-3">
+                    <iframe src="https://www.google.com/maps?q=Trường+Cao+đẳng+Kinh+tế+-+Kỹ+thuật+TP.HCM&output=embed"
+                        width="100%" height="100" style="border:0; border-radius:10px;" allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="social mt-3">
+                    <a href="https://www.facebook.com/share/1BThNfgn31/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.google.com/maps?q=Trường+Cao+đẳng+Kinh+tế+-+Kỹ+thuật+TP.HCM">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </a>
+                    <a href="https://zalo.me/84902370650"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="tel:+84902370650"><i class="fa-solid fa-phone"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row justify-content-center">
+            © 2026 TechZone. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            $("#btn-login").click(function () {
+                $("#login").toggle();
+            })
+        })
+        $(document).ready(function () {
+            $(".x").click(function () {
+                $("#login").hide();
+            })
+        })
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $("#login").submit(function () {
+                event.preventDefault();
+
+                let user = $("#user").val();
+                let password = $("#password").val();
+
+                console.log(user);
+                console.log(password);
+
+                if (user == "" || password == "") {
+                    alert("ban chua nhap user và password")
+                } else {
+                    if (user == "admin" && password == "1234") {
+                        alert("ban da dang nhap thanh cong")
+                    } else {
+                        alert("Sai tài khoản hoặc mật khẩu");
+                    }
+                }
+            })
+
+        });
+
+    </script>
+
+
+
+    <script src="js/product.js"></script>
+    <script src="js/spbc.js"></script>
+    <script src="js/carouselProducts.js"></script>
+    <script src="js/addCart.js"></script>
+</body>
+
+</html>
